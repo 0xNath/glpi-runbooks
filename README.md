@@ -7,6 +7,12 @@
 
 Interactive operational checklists, conditional branching, automatic reverse-order rollbacks, and HITL-gated executable n8n runbooks for **GLPI 11 and 12**.
 
+## Screenshots (GLPI 12)
+
+| Interactive Runbook Runner (`front/runner.php`) | Plugin Configuration (`front/config.php`) |
+|---|---|
+| ![GLPI 12 Interactive Tabler Runbook Runner loaded with MariaDB Primary Failover](docs/img/runner.png) | ![GLPI 12 Runbooks plugin configuration](docs/img/config.png) |
+
 ## Key Features
 
 - **Built-In Production Runbook Library** (`RunbookLibrary`):

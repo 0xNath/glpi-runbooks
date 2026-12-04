@@ -22,6 +22,26 @@ function plugin_runbooks_install(): bool
                 \GlpiPlugin\Runbooks\Access::RIGHTNAME,
                 \GlpiPlugin\Runbooks\Access::RIGHTNAME_EXEC,
             ]);
+            global $DB;
+            if (isset($DB) && is_object($DB) && method_exists($DB, 'request')) {
+                $superAdmins = $DB->request([
+                    'SELECT' => ['profiles_id'],
+                    'FROM'   => 'glpi_profilerights',
+                    'WHERE'  => [
+                        'name'   => 'config',
+                        'rights' => ['&', 2],
+                    ],
+                ]);
+                foreach ($superAdmins as $row) {
+                    $pid = (int) ($row['profiles_id'] ?? 0);
+                    if ($pid > 0) {
+                        \ProfileRight::updateProfileRights($pid, [
+                            \GlpiPlugin\Runbooks\Access::RIGHTNAME      => \GlpiPlugin\Runbooks\Access::RIGHT_READ | \GlpiPlugin\Runbooks\Access::RIGHT_UPDATE,
+                            \GlpiPlugin\Runbooks\Access::RIGHTNAME_EXEC => \GlpiPlugin\Runbooks\Access::RIGHT_EXEC,
+                        ]);
+                    }
+                }
+            }
         }
     } catch (\Throwable $e) {
         error_log('[glpi-runbooks] install warning: ' . $e->getMessage());
