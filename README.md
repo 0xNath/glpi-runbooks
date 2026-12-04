@@ -7,6 +7,10 @@
 
 Interactive operational checklists and HITL-gated executable n8n runbooks for **GLPI 11 and 12**.
 
+| | |
+|---|---|
+| ![Interactive runbook checklist with live glpi-realtime sync and HITL-gated n8n step](docs/img/interactive-checklist.png) | ![n8n action execution result and chronological per-item audit trail](docs/img/hitl-audit.png) |
+
 ## Key Features
 
 - **Reusable Runbook Templates** (`Template`, `Step`):
