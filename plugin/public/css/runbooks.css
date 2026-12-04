@@ -1,0 +1,81 @@
+/*
+ * glpi-runbooks native GLPI 11/12 Tabler styles (strict CSP safe, zero inline styles).
+ * Uses Tabler CSS custom properties (--tblr-*) with graceful fallbacks.
+ */
+
+.rb-hidden {
+    display: none !important;
+}
+
+.rb-steps-table .rb-col-status {
+    width: 7.5rem;
+}
+
+.rb-steps-table .rb-col-meta {
+    width: 14rem;
+}
+
+.rb-steps-table .rb-col-actions {
+    width: 10rem;
+}
+
+.rb-step-row.rb-is-skipped {
+    opacity: 0.55;
+}
+
+.rb-step-row.rb-is-failed {
+    background-color: var(--tblr-danger-lt, rgba(214, 57, 57, 0.08));
+}
+
+.rb-step-row.rb-is-completed {
+    background-color: var(--tblr-success-lt, rgba(47, 179, 68, 0.06));
+}
+
+.rb-step-row.rb-rollback-active {
+    background-color: var(--tblr-warning-lt, rgba(247, 103, 7, 0.1));
+}
+
+.rb-hitl-card {
+    border-left: 3px solid var(--tblr-warning, #f76707);
+    background-color: var(--tblr-bg-surface-secondary, rgba(0, 0, 0, 0.02));
+}
+
+.rb-branch-badge {
+    max-width: 13rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.rb-export-pre {
+    max-height: 24rem;
+    overflow: auto;
+    padding: 0.75rem;
+    border-radius: var(--tblr-border-radius, 4px);
+    background-color: var(--tblr-bg-surface-secondary, #f8f9fa);
+    border: 1px solid var(--tblr-border-color, #dce1e7);
+    font-size: 0.8125rem;
+}
+
+/* CSP-safe discrete progress bar width classes (0% .. 100% in 5% steps) */
+.rb-w-0   { width: 0%; }
+.rb-w-5   { width: 5%; }
+.rb-w-10  { width: 10%; }
+.rb-w-15  { width: 15%; }
+.rb-w-20  { width: 20%; }
+.rb-w-25  { width: 25%; }
+.rb-w-30  { width: 30%; }
+.rb-w-35  { width: 35%; }
+.rb-w-40  { width: 40%; }
+.rb-w-45  { width: 45%; }
+.rb-w-50  { width: 50%; }
+.rb-w-55  { width: 55%; }
+.rb-w-60  { width: 60%; }
+.rb-w-65  { width: 65%; }
+.rb-w-70  { width: 70%; }
+.rb-w-75  { width: 75%; }
+.rb-w-80  { width: 80%; }
+.rb-w-85  { width: 85%; }
+.rb-w-90  { width: 90%; }
+.rb-w-95  { width: 95%; }
+.rb-w-100 { width: 100%; }

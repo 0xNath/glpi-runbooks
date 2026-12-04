@@ -1,7 +1,9 @@
 <?php
 
 /**
- * Immutable runbook step definition (`check`, `input`, or `action`).
+ * Immutable runbook step definition (`check`, `input`, or `action`), with optional
+ * conditional branching (`when`), failure policy (`on_failure`), rollback linkage,
+ * and secret-field masking metadata.
  *
  * @license GPL-3.0-or-later
  */
@@ -19,6 +21,17 @@ final class Step
     /** @var list<string> */
     public const VALID_KINDS = [self::KIND_CHECK, self::KIND_INPUT, self::KIND_ACTION];
 
+    public const ON_FAILURE_CONTINUE = 'continue';
+    public const ON_FAILURE_ABORT = 'abort';
+    public const ON_FAILURE_ROLLBACK = 'rollback';
+
+    /** @var list<string> */
+    public const VALID_ON_FAILURE = [
+        self::ON_FAILURE_CONTINUE,
+        self::ON_FAILURE_ABORT,
+        self::ON_FAILURE_ROLLBACK,
+    ];
+
     /**
      * @param array<string, mixed> $actionSchema
      */
@@ -31,7 +44,12 @@ final class Step
         public readonly bool $required = true,
         public readonly ?string $variableKey = null,
         public readonly ?string $n8nEndpoint = null,
-        public readonly array $actionSchema = []
+        public readonly array $actionSchema = [],
+        public readonly ?string $when = null,
+        public readonly string $onFailure = self::ON_FAILURE_CONTINUE,
+        public readonly bool $isRollback = false,
+        public readonly ?string $rollbackFor = null,
+        public readonly bool $sensitive = false
     ) {
         if (trim($id) === '') {
             throw new \InvalidArgumentException('Step id must not be empty');
@@ -47,6 +65,9 @@ final class Step
         }
         if ($kind === self::KIND_ACTION && ($n8nEndpoint === null || trim($n8nEndpoint) === '')) {
             throw new \InvalidArgumentException('Action step requires a non-empty n8nEndpoint');
+        }
+        if (!in_array($onFailure, self::VALID_ON_FAILURE, true)) {
+            throw new \InvalidArgumentException('Unsupported on_failure policy: ' . $onFailure);
         }
     }
 
@@ -65,6 +86,11 @@ final class Step
             'variable_key'  => $this->variableKey,
             'n8n_endpoint'  => $this->n8nEndpoint,
             'action_schema' => $this->actionSchema,
+            'when'          => $this->when,
+            'on_failure'    => $this->onFailure,
+            'is_rollback'   => $this->isRollback,
+            'rollback_for'  => $this->rollbackFor,
+            'sensitive'     => $this->sensitive,
         ];
     }
 
@@ -82,7 +108,18 @@ final class Step
             required: (bool) ($data['required'] ?? true),
             variableKey: isset($data['variable_key']) ? (string) $data['variable_key'] : null,
             n8nEndpoint: isset($data['n8n_endpoint']) ? (string) $data['n8n_endpoint'] : null,
-            actionSchema: is_array($data['action_schema'] ?? null) ? $data['action_schema'] : []
+            actionSchema: is_array($data['action_schema'] ?? null) ? $data['action_schema'] : [],
+            when: isset($data['when']) && is_string($data['when']) && trim($data['when']) !== ''
+                ? trim($data['when'])
+                : null,
+            onFailure: isset($data['on_failure']) && is_string($data['on_failure'])
+                ? $data['on_failure']
+                : self::ON_FAILURE_CONTINUE,
+            isRollback: (bool) ($data['is_rollback'] ?? false),
+            rollbackFor: isset($data['rollback_for']) && is_string($data['rollback_for']) && trim($data['rollback_for']) !== ''
+                ? trim($data['rollback_for'])
+                : null,
+            sensitive: (bool) ($data['sensitive'] ?? false)
         );
     }
 }

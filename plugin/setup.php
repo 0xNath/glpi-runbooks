@@ -12,7 +12,7 @@ declare(strict_types=1);
 
 use Glpi\Plugin\Hooks;
 
-define('PLUGIN_RUNBOOKS_VERSION', '0.1.0-dev');
+define('PLUGIN_RUNBOOKS_VERSION', '0.2.0');
 define('PLUGIN_RUNBOOKS_MIN_GLPI', '11.0.0');
 define('PLUGIN_RUNBOOKS_MAX_GLPI', '12.0.99');
 
